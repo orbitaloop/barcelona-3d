@@ -155,6 +155,10 @@ Help is welcome on any of these, and every improvement is useful to all the proj
 
 Did you build something? Open a pull request to add it here.
 
+## Who made it
+
+Barcelona 3D was made in Barcelona with AI agents by [Simple AI Studio](https://simpleaistudio.com), which teaches small companies to put AI to work on their own tasks: [AI training in Barcelona](https://simpleaistudio.com/es/formacion-ia-barcelona/) in your office, or live online. The story of the project, and what a business can learn from it: [English](https://simpleaistudio.com/blog/what-building-a-video-game-with-ai-teaches-small-business/), [español](https://simpleaistudio.com/es/blog/videojuego-barcelona-ia-lecciones-pymes/), [français](https://simpleaistudio.com/fr/blog/jeu-video-barcelone-ia-lecons-pme/).
+
 ## Licences
 
 The code is under the [MIT licence](LICENSE), commercial use included. The data keep their own open licences: most of them come from OpenStreetMap ([ODbL](https://opendatacommons.org/licenses/odbl/1-0/)), so **show the credits below in your project**, and share the data under the same licence if you publish a modified version of them. File by file: [CREDITS.md](CREDITS.md).
