@@ -112,6 +112,8 @@ npm run export -- --lon 2.1744 --lat 41.4036 --radius 300 --out exports/sagrada.
 
 The GLB holds coloured volumes, ground, trees and monuments. The detailed facades are drawn by shaders and stay in the browser version. `--split` makes one object per building, with its year, floors and style. All options are at the top of [tools/export.mjs](tools/export.mjs).
 
+To film the city, run `npm run dev`, then `node tools/film.mjs <address> docs/film-shots.json <folder>` (needs Chrome and ffmpeg). It renders picture by picture, so the video is smooth on any machine. [docs/film-shots.json](docs/film-shots.json) holds the eleven views of the 30-second film.
+
 ## What is real and what is not
 
 **Real:** footprints, floors and years of the buildings; streets, crossings, lanes, bike racks, bins and drinking fountains; position and species of the street trees; terrain and hills; course of the sun.
