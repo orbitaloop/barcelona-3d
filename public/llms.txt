@@ -6,6 +6,8 @@ Covers about 5 by 6 km: buildings with real footprint, floors and year, streets,
 
 - [Source code and README](https://github.com/orbitaloop/barcelona-3d): start here
 - [Live explorer](https://orbitaloop.github.io/barcelona-3d/): address parameters lon, lat, y, yaw, pitch, hour, q, mode
+- [Free downloads](https://orbitaloop.github.io/barcelona-3d/download/): GLB of Sagrada Família, Eixample, Gothic Quarter, Gràcia, Barceloneta, or all the buildings; also [in Spanish](https://orbitaloop.github.io/barcelona-3d/es/) and [in Catalan](https://orbitaloop.github.io/barcelona-3d/ca/)
+- [All buildings as GeoJSON](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-buildings.geojson.zip): 99,826 building parts with height, floors, year
 - [Data formats](https://github.com/orbitaloop/barcelona-3d/blob/main/docs/DATA.md)
 - [Conventions](https://github.com/orbitaloop/barcelona-3d/blob/main/docs/CONTRACT.md): metres from the Plaça de Catalunya, x east, y up, z south
 - [Rebuild, enlarge or adapt to another city](https://github.com/orbitaloop/barcelona-3d/blob/main/docs/PIPELINE.md)

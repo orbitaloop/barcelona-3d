@@ -18,3 +18,4 @@ footer { position: fixed; bottom: 8px; left: 0; right: 0; text-align: center; fo
 @media (max-width: 760px) { #where { font-size: 19px } #panel { width: calc(100% - 20px); bottom: 42px; grid-template-columns: auto 1fr; gap: 8px 12px; padding: 10px 12px } .quality { display: none !important } .time { grid-column: 1 / -1; grid-row: 2 } #help { margin: 0 } footer { font-size: 9px } }
 @media (max-height: 460px) { #help, .quality { display: none !important } #panel { padding: 8px 12px; bottom: 26px } }
 @media (prefers-reduced-motion: reduce) { #boot { transition: none } }
+@media (max-width: 620px) { header { top: calc(max(12px, env(safe-area-inset-top)) + 50px) } nav { top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px } nav > * { flex: 1; text-align: center; white-space: nowrap; padding: 8px 6px } }

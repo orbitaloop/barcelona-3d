@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this model or its data, please cite it as below, and credit the data sources listed in CREDITS.md."
+title: "Barcelona 3D: an open 3D model of the real Barcelona"
+type: software
+authors:
+  - name: orbitaloop
+version: 0.1.0
+date-released: 2026-12-26
+license: MIT
+repository-code: "https://github.com/orbitaloop/barcelona-3d"
+url: "https://orbitaloop.github.io/barcelona-3d/"
+keywords: [Barcelona, 3D city model, digital twin, three.js, OpenStreetMap, open data, GLB, GeoJSON]

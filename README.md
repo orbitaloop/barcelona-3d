@@ -4,7 +4,7 @@
 
 About 5 by 6 km of city, from Montjuïc to Sant Pau and Park Güell, with the old town, the Eixample, Gràcia, the harbour and the beaches. The buildings have their real footprint, height and year, the trees are where they grow, the monuments are modelled, and the ground follows the real terrain. It runs in the browser, without a server, an API key or a paid map service.
 
-**[Try it in your browser](https://orbitaloop.github.io/barcelona-3d/)** (about 40 MB)
+**[Try it in your browser](https://orbitaloop.github.io/barcelona-3d/)** (about 40 MB) or **[download a free 3D model](https://orbitaloop.github.io/barcelona-3d/download/)** for Blender, Unity, Godot, Unreal or QGIS ([español](https://orbitaloop.github.io/barcelona-3d/es/), [català](https://orbitaloop.github.io/barcelona-3d/ca/)).
 
 ![The Sagrada Família in the evening light](docs/img/sagrada.webp)
 
@@ -85,6 +85,20 @@ The simplest way is to start from a copy of this repository (button "Use this te
 The city comes with its own renderer (shadows, sky and post-processing work together): put your objects in `city.scene`.
 
 ## Export to Blender, Unity, Godot or a map
+
+Ready to download, without installing anything:
+
+| 3D model | GLB, zipped |
+| --- | --- |
+| Sagrada Família | [4.9 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-sagrada-familia.glb.zip) |
+| Eixample and Passeig de Gràcia | [4.7 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-eixample.glb.zip) |
+| Gothic Quarter and Born | [3.1 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-old-town.glb.zip) |
+| Gràcia | [3.6 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-gracia.glb.zip) |
+| Barceloneta | [2.7 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-barceloneta.glb.zip) |
+| The whole city, 99,708 building parts, no ground | [27 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-whole-city-buildings.glb.zip) |
+| All the buildings as GeoJSON, with height, floors and year | [5.7 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-buildings.geojson.zip) |
+
+Each district is a circle 1 km wide. To cut out another one:
 
 ```bash
 npm run export -- --lon 2.1744 --lat 41.4036 --radius 300 --out exports/sagrada.glb

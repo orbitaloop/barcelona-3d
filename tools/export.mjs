@@ -72,8 +72,8 @@ export async function glb(x, z, r, { split = false, no = [] } = {}) {
       for (let k = 0; k < ni; k += 3) { const [a, b, c] = [I[k], I[k + 1], I[k + 2]]; if (near((X(a) + X(b) + X(c)) / 3, (Z(a) + Z(b) + Z(c)) / 3)) m.face(at(X(a), Y(a), Z(a)), at(X(b), Y(b), Z(b)), at(X(c), Y(c), Z(c)), UP, (mt[a] & 15) === 12 ? lin(0x2f6f8c) : GROUND[mt[a] & 15]) }
       for (let k = 0; k < nk - (fl >> 1); k++) { const a = ox + K[4 * k] / 100, b = oz - K[4 * k + 1] / 100, c = ox + K[4 * k + 2] / 100, d = oz - K[4 * k + 3] / 100; if (!near(a, b)) continue; const e = h(a, b), f = h(c, d), o = [d - b, 0, a - c]; m.face(at(a, e, b), at(c, f, d), at(c, f + CURB, d), o, GROUND[10]); m.face(at(a, e, b), at(c, f + CURB, d), at(a, e + CURB, b), o, GROUND[10]) }
     }
-    // a dark floor closes the courtyards and light shafts that the map leaves open
-    for (let a = -r; a < r; a += 25) for (let b = -r; b < r; b += 25) { if (Math.hypot(a + 12, b + 12) > r) continue; const q = (u, v) => { const t = h(x + u, z + v); return at(x + u, t < 1 ? -6 : t - .35, z + v) }; m.face(q(a, b), q(a + 25, b), q(a + 25, b + 25), UP, lin(0x5b544c)); m.face(q(a, b), q(a + 25, b + 25), q(a, b + 25), UP, lin(0x5b544c)) }
+    // a dark floor closes the courtyards and light shafts that the map leaves open. Near the shore it stays under the water, which is at 0
+    for (let a = -r; a < r; a += 25) for (let b = -r; b < r; b += 25) { if (Math.hypot(a + 12, b + 12) > r) continue; const q = (u, v) => { const t = h(x + u, z + v); return at(x + u, t < 1 ? -6 : t < 4 ? -.4 : t - .35, z + v) }; m.face(q(a, b), q(a + 25, b), q(a + 25, b + 25), UP, lin(0x5b544c)); m.face(q(a, b), q(a + 25, b + 25), q(a, b + 25), UP, lin(0x5b544c)) }
     add('ground', m); stats.groundTriangles = m.p.length / 9
   }
   if (!no.includes('trees')) {
