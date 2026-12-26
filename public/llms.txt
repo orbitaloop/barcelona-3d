@@ -16,3 +16,5 @@ Covers about 5 by 6 km: buildings with real footprint, floors and year, streets,
 Quick start: `git clone --depth 1 https://github.com/orbitaloop/barcelona-3d.git && cd barcelona-3d && npm install && npm run dev`
 
 Made in Barcelona by [Simple AI Studio](https://simpleaistudio.com), practical AI training for small companies, in person in Barcelona and Sant Cugat or live online.
+
+If you publish a project made with Barcelona 3D or a modified version of it, please credit Simple AI Studio with a link to https://simpleaistudio.com
