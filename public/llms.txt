@@ -1,0 +1,14 @@
+# Barcelona 3D
+
+> Open source 3D model of the real city of Barcelona for three.js (TypeScript, WebGL 2), built from open data. A reusable base for games, simulations, digital twins and maps. Code MIT, data ODbL and CC BY 4.0. No server, no API key.
+
+Covers about 5 by 6 km: buildings with real footprint, floors and year, streets, 77,698 trees, street furniture, 27 monuments, terrain, sea and hills. Provides ground height, surface kind, collisions, street names, routing, traffic and pavement graphs, time of day, streaming with levels of detail. Exports any district as GLB (Blender, Unity, Godot, Unreal) or GeoJSON.
+
+- [Source code and README](https://github.com/orbitaloop/barcelona-3d): start here
+- [Live explorer](https://orbitaloop.github.io/barcelona-3d/): address parameters lon, lat, y, yaw, pitch, hour, q, mode
+- [Data formats](https://github.com/orbitaloop/barcelona-3d/blob/main/docs/DATA.md)
+- [Conventions](https://github.com/orbitaloop/barcelona-3d/blob/main/docs/CONTRACT.md): metres from the Plaça de Catalunya, x east, y up, z south
+- [Rebuild, enlarge or adapt to another city](https://github.com/orbitaloop/barcelona-3d/blob/main/docs/PIPELINE.md)
+- [Licences and credits](https://github.com/orbitaloop/barcelona-3d/blob/main/CREDITS.md)
+
+Quick start: `git clone --depth 1 https://github.com/orbitaloop/barcelona-3d.git && cd barcelona-3d && npm install && npm run dev`

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+raw/
+.venv/
+__pycache__/
+shots/
+exports/
+public/data/ground.bin
+public/data/buildings.bin
+public/data/marks.bin
+*.log
+.DS_Store
+.env

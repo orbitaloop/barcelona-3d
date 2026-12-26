@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Barcelona 3D: walk or fly through the real city in your browser</title>
+<meta name="description" content="Open source 3D model of the real Barcelona for three.js, built from open data: buildings, streets, trees, monuments, sea and hills. Free base for games, simulations and maps.">
+<link rel="canonical" href="https://orbitaloop.github.io/barcelona-3d/">
+<meta property="og:title" content="Barcelona 3D"><meta property="og:description" content="The real Barcelona in your browser. Open source, built from open data, ready for your own game or project."><meta property="og:type" content="website"><meta property="og:url" content="https://orbitaloop.github.io/barcelona-3d/"><meta property="og:image" content="https://orbitaloop.github.io/barcelona-3d/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M9 3h14l6 6v14l-6 6H9l-6-6V9z' fill='%23c8452b'/><path d='M12 11h8v10h-8z' fill='white'/></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"barcelona-3d","description":"Open source 3D model of the real Barcelona for three.js, built from open data","codeRepository":"https://github.com/orbitaloop/barcelona-3d","programmingLanguage":"TypeScript","license":"https://opensource.org/licenses/MIT","url":"https://orbitaloop.github.io/barcelona-3d/"}</script>
+<link rel="stylesheet" href="./demo/style.css">
+</head>
+<body>
+<div id="app"></div>
+<header><h1>Barcelona 3D</h1><p id="where">Loading the city</p></header>
+<nav aria-label="Project"><button id="share" type="button">Copy link</button><a href="https://github.com/orbitaloop/barcelona-3d">Source code</a></nav>
+<section id="panel" aria-label="Controls">
+  <div class="modes" role="group" aria-label="Way of moving"><button id="walk" type="button">Walk</button><button id="fly" type="button">Fly</button></div>
+  <label class="place"><span>Go to</span><select id="place"></select></label>
+  <label class="time"><span>Time <output id="clock"></output></span><input id="hour" type="range" min="0" max="24" step="0.05"></label>
+  <label class="quality"><span>Quality</span><select id="quality"><option>low</option><option>medium</option><option>high</option><option>ultra</option></select></label>
+  <p id="help"></p>
+</section>
+<footer>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Dirección General del Catastro, Ajuntament de Barcelona, CC BY 4.0 <a href="https://www.scne.es">scne.es</a></footer>
+<div id="boot"><p id="step">Loading the city</p><div><i id="bar"></i></div><small>About 40 MB</small></div>
+<script type="module" src="./demo/main.ts"></script>
+</body>
+</html>

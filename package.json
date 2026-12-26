@@ -1,0 +1,43 @@
+{
+  "name": "barcelona-3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "The real Barcelona in 3D for three.js, built from open data: 5 by 6 km of buildings, streets, trees, street furniture, monuments, sea and hills, with collisions, routing and day and night. A base for games, simulations and maps.",
+  "keywords": ["barcelona", "3d-city", "digital-twin", "city-model", "threejs", "webgl", "typescript", "openstreetmap", "open-data", "gis", "game-development", "open-world", "procedural-generation", "urban-planning", "gltf", "geojson", "smart-city", "cadastre"],
+  "repository": { "type": "git", "url": "git+https://github.com/orbitaloop/barcelona-3d.git" },
+  "homepage": "https://orbitaloop.github.io/barcelona-3d/",
+  "bugs": "https://github.com/orbitaloop/barcelona-3d/issues",
+  "exports": { ".": "./src/index.ts" },
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node tools/test.mjs",
+    "export": "node tools/export.mjs",
+    "pack": "node tools/pack.mjs",
+    "unpack": "node tools/pack.mjs --undo"
+  },
+  "dependencies": {
+    "earcut": "^3.3.0",
+    "n8ao": "^2.1.2",
+    "postprocessing": "^6.39.6",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@types/earcut": "^3.0.0",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "meshoptimizer": "^1.3.0",
+    "puppeteer-core": "^26.3.0",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

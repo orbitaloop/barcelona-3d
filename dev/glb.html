@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>GLB viewer</title><link rel=icon href="data:,"><style>body{margin:0;overflow:hidden}</style><body><script type=module>
+// Looks at a file made by tools/export.mjs: dev/glb.html?f=/exports/sagrada.glb&d=350
+import * as THREE from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+const P = new URLSearchParams(location.search), d = +(P.get('d') ?? 350), r = new THREE.WebGLRenderer({ antialias: true }), s = new THREE.Scene(), c = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 1, 5000); r.setSize(innerWidth, innerHeight); document.body.append(r.domElement); s.background = new THREE.Color(0xc9d8e4)
+s.add(new THREE.HemisphereLight(0xdfeaff, 0x9a8f80, 2)); const l = new THREE.DirectionalLight(0xfff2dd, 3); l.position.set(3, 5, 2); s.add(l); s.add((await new GLTFLoader().loadAsync(P.get('f'))).scene); c.position.set(d * .7, d * .6, d * .8); const o = new OrbitControls(c, r.domElement); o.update(); r.setAnimationLoop(() => r.render(s, c)); window.__ready = true
+</script>

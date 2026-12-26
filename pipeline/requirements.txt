@@ -1,0 +1,13 @@
+# Python 3.13. Needed only to rebuild the city or the models, not to use the city.
+numpy
+scipy
+shapely
+pyproj
+pillow
+requests
+tifffile
+imagecodecs
+osmium
+mapbox_earcut
+embreex
+fonttools
