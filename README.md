@@ -6,6 +6,8 @@ About 5 by 6 km of city, from Montjuïc to Sant Pau and Park Güell, with the ol
 
 **[Try it in your browser](https://orbitaloop.github.io/barcelona-3d/)** (about 40 MB) or **[download a free 3D model](https://orbitaloop.github.io/barcelona-3d/download/)** for Blender, Unity, Godot, Unreal or QGIS ([español](https://orbitaloop.github.io/barcelona-3d/es/), [català](https://orbitaloop.github.io/barcelona-3d/ca/)).
 
+**Two projects, one city:** this is the city alone. To see it full of people, traffic and insults, play [MALPARIT!](https://orbitaloop.github.io/malparit-bcn/), the scooter game it was made for ([code](https://github.com/orbitaloop/malparit-bcn)).
+
 ![The Sagrada Família in the evening light](docs/img/sagrada.webp)
 
 | | |
@@ -139,11 +141,11 @@ To film the city, run `npm run dev`, then `node tools/film.mjs <address> docs/fi
 
 ## What could be better
 
-Help is welcome on any of these, and every improvement is useful to all the projects built on it. See [CONTRIBUTING.md](CONTRIBUTING.md).
+**Wanted: volunteers to make the city more real.** If you know Barcelona, 3D modelling, shaders or open data, or if you are good with AI, pick something below and send a pull request. Every improvement also goes into the game [MALPARIT!](https://github.com/orbitaloop/malparit-bcn) and is useful to all the projects built on the city. AI-written code is welcome if you tested it yourself and say which AI you used. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+- **Truer facades**: colours, materials, balconies and corner shapes closer to the real streets.
 - **More city**: Sants, Les Corts, Sarrià, Poblenou beyond the Bogatell, Sant Andreu and Horta are only a distant backdrop.
 - **More monuments**: Palau de la Música, Santa Maria del Mar, Mercat de Sant Antoni, Hospital Clínic, and more of the Park Güell.
-- **Truer facades**: colours, materials and corner shapes closer to the real streets.
 - **Changes of detail**: buildings switch level without a cross-fade.
 - **Seasons and weather**: it is always 21 June, and it never rains.
 - **Your own renderer**: using the parts without the engine of the project, or with WebGPU.
