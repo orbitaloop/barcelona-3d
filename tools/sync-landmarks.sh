@@ -1,18 +1,20 @@
 #!/usr/bin/env bash
 # Sync 3D landmark scripts and built assets from malparit-bcn into barcelona-3d.
 # Usage:
-#   tools/sync-landmarks.sh [--push] [path/to/malparit-bcn]
+#   tools/sync-landmarks.sh [--push] [--release] [path/to/malparit-bcn]
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PUSH=0
+RELEASE=0
 SRC=""
 
 for arg in "$@"; do
   case "$arg" in
     --push) PUSH=1 ;;
+    --release) RELEASE=1 ;;
     -h|--help)
-      echo "Usage: tools/sync-landmarks.sh [--push] [path/to/malparit-bcn]"
+      echo "Usage: tools/sync-landmarks.sh [--push] [--release] [path/to/malparit-bcn]"
       exit 0
       ;;
     *) SRC="$arg" ;;
@@ -74,6 +76,14 @@ cd "$ROOT"
 npm run typecheck
 npm run test
 
+if [ "$RELEASE" -eq 1 ]; then
+  if [ "$PUSH" -eq 1 ]; then
+    bash "$ROOT/tools/release-zips.sh" --upload
+  else
+    bash "$ROOT/tools/release-zips.sh"
+  fi
+fi
+
 echo ""
 echo "Git status:"
 git status -s
@@ -83,7 +93,7 @@ if [ "$PUSH" -eq 1 ]; then
     echo "Nothing to commit: barcelona-3d is already up to date."
     exit 0
   fi
-  git add pipeline/ public/assets/landmarks/ README.md public/llms.txt docs/credits/landmarks.md
+  git add pipeline/ public/assets/landmarks/ README.md public/llms.txt docs/credits/landmarks.md download/index.html es/index.html ca/index.html
   git commit -m "Sync $COUNT 3D landmarks from malparit-bcn"
   git push origin main
   echo "Pushed to origin/main."

@@ -94,10 +94,10 @@ Ready to download, without installing anything:
 | --- | --- |
 | Sagrada Família | [4.9 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-sagrada-familia.glb.zip) |
 | Eixample and Passeig de Gràcia | [4.7 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-eixample.glb.zip) |
-| Gothic Quarter and Born | [3.1 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-old-town.glb.zip) |
+| Gothic Quarter and Born | [4.2 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-old-town.glb.zip) |
 | Gràcia | [3.6 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-gracia.glb.zip) |
 | Barceloneta | [2.7 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-barceloneta.glb.zip) |
-| The whole city, 99,708 building parts, no ground | [27 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-whole-city-buildings.glb.zip) |
+| The whole city, 99,708 building parts, no ground | [29 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-whole-city-buildings.glb.zip) |
 | All the buildings as GeoJSON, with height, floors and year | [5.7 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-buildings.geojson.zip) |
 
 Each district is a circle 1 km wide. To cut out another one:
