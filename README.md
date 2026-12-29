@@ -17,7 +17,7 @@ About 5 by 6 km of city, from Montjuïc to Sant Pau and Park Güell, with the ol
 
 ## What you get
 
-- **The city**: 99,831 building parts with floors, year and style, facades with balconies, shops and roofs generated on the fly, 77,698 trees of nine kinds, 24,465 street lamps, benches, bins, traffic lights, bike stations, road paint, 27 monuments, the sea and the hills on the horizon.
+- **The city**: 99,831 building parts with floors, year and style, facades with balconies, shops and roofs generated on the fly, 77,698 trees of nine kinds, 24,465 street lamps, benches, bins, traffic lights, bike stations, road paint, 45 monuments, the sea and the hills on the horizon.
 - **What a game needs**: ground height with kerbs, kind of surface (road, pavement, cycle lane, park, sand, water), collisions with walls, trunks and posts, street names, routes on the traffic graph, pavements and crossings for pedestrians, loose objects that can be knocked over.
 - **Light**: the sun of a 21 June at any hour, shadows, sky, haze, and a night with lit windows, street lamps and wet streets.
 - **Speed**: everything is streamed around the camera with levels of detail, four quality settings and a light mode for phones.

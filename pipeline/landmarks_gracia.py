@@ -1,4 +1,4 @@
-"""Passeig de Gracia: Casa Batllo, Casa Amatller, Casa Mila.  Local frames: facade plane at z = 0, facing +z, street level y = 0."""
+"""Passeig de Gracia: Casa Batllo, Casa Amatller, Casa Mila. 🤖  Local frames: facade plane at z = 0, facing +z, street level y = 0."""
 from landmarks_kit import *
 from landmarks_sagrada import noise, pol, figure
 import landmarks_list as LL

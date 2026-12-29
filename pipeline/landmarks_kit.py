@@ -1,4 +1,4 @@
-"""Mesh kit for the landmarks: parametric solids, sweeps, facades with real openings, AO and floodlight baking, GLB export.
+"""Mesh kit for the landmarks: parametric solids, sweeps, facades with real openings, AO and floodlight baking, GLB export. 🤖
 Local frame of a landmark: metres, x right, y up, z towards the viewer of the main facade (faces +Z), origin on the ground."""
 import sys, json, struct, math
 from contextlib import contextmanager

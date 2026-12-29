@@ -1,4 +1,4 @@
-"""Build the landmarks. Usage: PYTHONPATH=pipeline .venv/bin/python pipeline/landmarks.py [id ...] [--q 0,1,2] ; then node pipeline/landmarks_pack.mjs"""
+"""Build the landmarks. Usage: PYTHONPATH=pipeline .venv/bin/python pipeline/landmarks.py [id ...] [--q 0,1,2] ; then node pipeline/landmarks_pack.mjs 🤖"""
 import sys, importlib, json
 from landmarks_kit import *
 import landmarks_list as LL

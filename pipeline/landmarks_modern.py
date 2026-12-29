@@ -1,4 +1,4 @@
-"""Towers and waterfront: Glories, W, Arts, Mapfre, Peix, Columbus, cable car, Collserola."""
+"""Towers and waterfront: Glories, W, Arts, Mapfre, Peix, Columbus, cable car, Collserola. 🤖"""
 from landmarks_kit import *
 from landmarks_sagrada import pol, figure, noise
 def sq(w, d=None): d = d or w; return [(-w / 2, d / 2), (w / 2, d / 2), (w / 2, -d / 2), (-w / 2, -d / 2)]      # clockwise plan path for sweep()

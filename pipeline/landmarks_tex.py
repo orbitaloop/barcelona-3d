@@ -1,4 +1,4 @@
-"""Procedural detail textures of the landmarks: two vertical WebP strips (albedo sRGB, normal.xy + roughness).
+"""Procedural detail textures of the landmarks: two vertical WebP strips (albedo sRGB, normal.xy + roughness). 🤖
 Every layer is 512 px and tiles. LAYERS gives name -> (index, tile width m, tile height m, metalness)."""
 import numpy as np
 from scipy.ndimage import gaussian_filter, zoom

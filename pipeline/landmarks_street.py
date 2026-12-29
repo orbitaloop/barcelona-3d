@@ -1,4 +1,4 @@
-"""Street icons: bench lamps of Passeig de Gracia, Canaletes fountain, Miro pavement."""
+"""Street icons: bench lamps of Passeig de Gracia, Canaletes fountain, Miro pavement. 🤖"""
 from landmarks_kit import *
 from landmarks_sagrada import pol
 from landmarks_old import on

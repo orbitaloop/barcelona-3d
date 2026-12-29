@@ -1,4 +1,4 @@
-"""Positions of the 28 bench lamps of Passeig de Gracia: at the corners of the seven crossings, on the kerb of the central roadway, away from trees and lamps. Prints the copies list -> pipeline/landmarks_fanals.json"""
+"""Positions of the 28 bench lamps of Passeig de Gracia: at the corners of the seven crossings, on the kerb of the central roadway, away from trees and lamps. Prints the copies list -> pipeline/landmarks_fanals.json 🤖"""
 import json, math, struct, sys
 import numpy as np
 from common import RAW, ROOT

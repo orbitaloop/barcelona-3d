@@ -1,4 +1,4 @@
-"""Sagrada Familia as it stands at the end of 2026: 14 towers of 18 (the four bell towers of the Glory facade are not built).
+"""Sagrada Familia as it stands at the end of 2026: 14 towers of 18 (the four bell towers of the Glory facade are not built). 🤖
 Local frame: origin = axis of the tower of Jesus, +z = Glory facade (Mallorca), +x = Nativity (Marina), -x = Passion (Sardenya), -z = apse (Provenca)."""
 from landmarks_kit import *
 from scipy.ndimage import map_coordinates

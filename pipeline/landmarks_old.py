@@ -1,4 +1,4 @@
-"""Old town and Ensanche monuments: cathedral, Arc de Triomf, Sant Pau, Ciutadella cascade, Boqueria gate, Park Guell pavilions.
+"""Old town and Ensanche monuments: cathedral, Arc de Triomf, Sant Pau, Ciutadella cascade, Boqueria gate, Park Guell pavilions. 🤖
 Local frames: facade towards +z, ground y = 0."""
 from landmarks_kit import *
 from landmarks_sagrada import pol, figure, spirelet, stained, noise

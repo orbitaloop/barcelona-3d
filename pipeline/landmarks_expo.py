@@ -1,4 +1,4 @@
-"""Montjuic and Placa d'Espanya (1929 exhibition), Tibidabo and the Collserola ridge on the horizon."""
+"""Montjuic and Placa d'Espanya (1929 exhibition), Tibidabo and the Collserola ridge on the horizon. 🤖"""
 from landmarks_kit import *
 from landmarks_sagrada import pol, figure, spirelet, noise
 from landmarks_old import on, sq, oct_, ring8, crown8
@@ -146,7 +146,7 @@ def tibidabo(b):
         b.tube([(0, 0, 0), (0, 22, 0)], .8, 6, layer="steel", c='#a8342a'); b.tube([(0, 21, -13), (0, 27, 0), (0, 46, 26)], .5, 5, layer="steel", c='#a8342a'); b.box(0, 43, 26, 3, 2.6, 3, bottom=True, layer="steel", c='#c9a13a'); b.box(0, 17, -13, 3, 2.6, 3, bottom=True, layer="steel", c='#c9a13a')
 
 def dem():
-    """25 m elevation model (IGN) sampled in city coordinates"""
+    """25 m elevation model (IGN) sampled in game coordinates"""
     from scipy.ndimage import map_coordinates
     from pyproj import Transformer
     from common import OE, ON

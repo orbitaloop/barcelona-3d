@@ -1,4 +1,4 @@
-/* raw/landmarks/<id>.glb (3 levels) -> public/assets/landmarks/<id>.glb (LOD0) and far.glb (LOD1 + LOD2 of everything), meshopt.
+/* raw/landmarks/<id>.glb (3 levels) -> public/assets/landmarks/<id>.glb (LOD0) and far.glb (LOD1 + LOD2 of everything), meshopt. 🤖
    node pipeline/landmarks_pack.mjs [id...]   (always rebuilds far.glb) */
 import { NodeIO } from '@gltf-transform/core'
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
