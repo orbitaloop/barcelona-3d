@@ -52,6 +52,13 @@ COUNT="$(node -e "
   const nextReadme = readme.replace(/\b\d+ monuments\b/, n + ' monuments');
   if (nextReadme !== readme) fs.writeFileSync(readmePath, nextReadme);
 
+  const llmsPath = '$ROOT/public/llms.txt';
+  if (fs.existsSync(llmsPath)) {
+    const llms = fs.readFileSync(llmsPath, 'utf8');
+    const nextLlms = llms.replace(/\b\d+ monuments\b/, n + ' monuments');
+    if (nextLlms !== llms) fs.writeFileSync(llmsPath, nextLlms);
+  }
+
   const creditsPath = '$ROOT/docs/credits/landmarks.md';
   if (fs.existsSync(creditsPath)) {
     const credits = fs.readFileSync(creditsPath, 'utf8');
@@ -76,7 +83,7 @@ if [ "$PUSH" -eq 1 ]; then
     echo "Nothing to commit: barcelona-3d is already up to date."
     exit 0
   fi
-  git add pipeline/ public/assets/landmarks/ README.md docs/credits/landmarks.md
+  git add pipeline/ public/assets/landmarks/ README.md public/llms.txt docs/credits/landmarks.md
   git commit -m "Sync $COUNT 3D landmarks from malparit-bcn"
   git push origin main
   echo "Pushed to origin/main."
