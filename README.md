@@ -17,7 +17,7 @@ About 5 by 6 km of city, from Montjuïc to Sant Pau and Park Güell, with the ol
 
 ## What you get
 
-- **The city**: 99,831 building parts with floors, year and style, facades with balconies, shops and roofs generated on the fly, 77,698 trees of nine kinds, 24,465 street lamps, benches, bins, traffic lights, bike stations, road paint, 45 monuments, the sea and the hills on the horizon.
+- **The city**: 99,831 building parts with floors, year and style, facades with balconies, shops and roofs generated on the fly, 77,698 trees of nine kinds, 24,465 street lamps, benches, bins, traffic lights, bike stations, road paint, 47 monuments, the sea and the hills on the horizon.
 - **What a game needs**: ground height with kerbs, kind of surface (road, pavement, cycle lane, park, sand, water), collisions with walls, trunks and posts, street names, routes on the traffic graph, pavements and crossings for pedestrians, loose objects that can be knocked over.
 - **Light**: the sun of a 21 June at any hour, shadows, sky, haze, and a night with lit windows, street lamps and wet streets.
 - **Speed**: everything is streamed around the camera with levels of detail, four quality settings and a light mode for phones.
@@ -94,10 +94,10 @@ Ready to download, without installing anything:
 | --- | --- |
 | Sagrada Família | [4.9 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-sagrada-familia.glb.zip) |
 | Eixample and Passeig de Gràcia | [4.7 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-eixample.glb.zip) |
-| Gothic Quarter and Born | [4.2 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-old-town.glb.zip) |
+| Gothic Quarter and Born | [4.3 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-old-town.glb.zip) |
 | Gràcia | [3.6 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-gracia.glb.zip) |
 | Barceloneta | [2.7 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-barceloneta.glb.zip) |
-| The whole city, 99,708 building parts, no ground | [29 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-whole-city-buildings.glb.zip) |
+| The whole city, 99,708 building parts, no ground | [30 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-whole-city-buildings.glb.zip) |
 | All the buildings as GeoJSON, with height, floors and year | [5.7 MB](https://github.com/orbitaloop/barcelona-3d/releases/latest/download/barcelona-buildings.geojson.zip) |
 
 Each district is a circle 1 km wide. To cut out another one:

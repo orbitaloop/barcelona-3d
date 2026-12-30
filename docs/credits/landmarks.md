@@ -3,7 +3,7 @@
 | What | Source | Licence |
 | --- | --- | --- |
 | Footprints, heights and positions of the monuments (cached in `raw/osm_lm/`), positions of the modernista lamp posts | (c) OpenStreetMap contributors, https://www.openstreetmap.org/copyright | ODbL |
-| All 3D models (45 files in `public/assets/landmarks/`) | built from zero by `pipeline/landmarks*.py` | ours |
+| All 3D models (47 files in `public/assets/landmarks/`) | built from zero by `pipeline/landmarks*.py` | ours |
 | All textures (`detail_a.webp`, `detail_n.webp`, 31 layers) | computed by `pipeline/landmarks_tex.py` | ours |
 | Lettering of the bell towers | Jost, `pipeline/fonts/jost.ttf` | SIL Open Font License 1.1 |
 | Sign of the Boqueria | Bodoni Moda, `pipeline/fonts/bodoni.ttf` | SIL Open Font License 1.1 |

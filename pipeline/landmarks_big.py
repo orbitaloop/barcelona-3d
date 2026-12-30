@@ -84,18 +84,23 @@ def estadi(b):
 
 # ------------------------------------------------------------------ Montjuïc castle: bastions, the square keep round its yard, the watchtower
 def castell(b):
-    q = b.q; ST = '#a9977a'; DK = '#8e7d63'; LT = '#c9b694'
+    q = b.q; ST = '#b3a58a'; DK = '#998a70'; LT = '#d0c2a2'
     outer = foot("castell", "castell", 5739196, 4.0)
     keep = sg.polygon.orient(sg.Polygon([local("castell", *p) for p in ((-414, 2603), (-336, 2568), (-298, 2634), (-368, 2686))]), 1)
     yard = sg.Polygon([local("castell", *p) for p in ((-386, 2612), (-340, 2592), (-318, 2634), (-362, 2664))])
     b.lights = [((x, 5, keep.bounds[3] + 40), 700) for x in (-40, 0, 40)]
-    b.prism(outer, -45, 6.5, layer="ashlar", c=DK, topmat=("smooth", '#7f8a58'))
+    b.prism(outer, -45, 6.5, layer="rubble", c=DK, topmat=("smooth", '#7f8a58'))
     def parapet_(L):
-        b.box(0, 6.5, -.6, L, 1.3, 1.2, layer="ashlar", c=ST)
+        b.box(0, 6.5, -.6, L, 1.3, 1.2, layer="rubble", c=ST)
         if q == 0:
-            for u in bays(L, 6)[2]: b.box(u, 7.8, -.6, 2.4, .8, 1.2, layer="ashlar", c=ST)
+            for u in bays(L, 6)[2]: b.box(u, 7.8, -.6, 2.4, .8, 1.2, layer="rubble", c=ST)
     sides(b, outer, parapet_, 4.0)
-    b.prism(keep.difference(yard), 6.5, 16, layer="ashlar", c=ST, topmat=("teula", '#a9704f'))
+    def cordon(L):
+        band(b, L, 3.6, .7, .7, LT)
+        if q < 2:
+            for u in bays(L, 14)[2]: b.box(u, 1.2, .08, .5, 1.3, .2, layer="smooth", c='#1e1b17')
+    sides(b, outer, cordon, 8.0)
+    b.prism(keep.difference(yard), 6.5, 16, layer="rubble", c=ST, topmat=("teula", '#a9704f'))
     def front_(L):
         for u in bays(L, 7)[2]: b.panel(arch(u, 10.4, 1.7, 2.8, "round", 3), 0, on(.06), layer="window", c='#2c261e', emi=WIN if q < 2 else 0)
         band(b, L, 15.6, 1.0, .7, LT)
@@ -106,9 +111,9 @@ def castell(b):
     b.panel(sg.Polygon([(-7, 19), (7, 19), (0, 22.5)]), .8, on(zk + 1.9), layer="ashlar", c=LT, edge=True)
     # the watchtower and its flag
     tx, tz = keep.exterior.coords[0]; tx, tz = tx * .72, tz * .72
-    b.box(tx, 6.5, tz, 11, 22, 11, layer="ashlar", c=LT); b.box(tx, 28.5, tz, 12.6, 1.4, 12.6, layer="smooth", c=ST)
+    b.box(tx, 6.5, tz, 11, 22, 11, layer="rubble", c=LT); b.box(tx, 28.5, tz, 12.6, 1.4, 12.6, layer="smooth", c=ST)
     for dx in (-4.6, 4.6):
-        for dz in (-4.6, 4.6): b.box(tx + dx, 29.9, tz + dz, 2.4, 2.2, 2.4, layer="ashlar", c=ST)
+        for dz in (-4.6, 4.6): b.box(tx + dx, 29.9, tz + dz, 2.4, 2.2, 2.4, layer="rubble", c=ST)
     for dx in (-2.4, 2.4): b.panel(arch(tx + dx, 22, 2.0, 3.6, "round", 4), 0, on(tz + 5.55), layer="window", c='#241f18')
     b.tube([(tx, 29.9, tz), (tx, 42, tz)], .18, 5, layer="steel", c='#55524a')
     for i, col in enumerate(['#f2c230', '#c8372d'] * 4 + ['#f2c230']): b.box(tx + 3.1, 38 + i * .4, tz, 6.0, .4, .1, layer="smooth", c=col)
@@ -171,12 +176,12 @@ def monumental(b):
     sides(b, wall, side)
     # inside: the stands and the sand
     N = b.pick(48, 28, 14)
-    for prof in ([(28, 1.6), (56, 16)], [(56, 16), (28, 1.6)]): b.lathe(prof, N, layer="smooth", c='#c3b7a0')
+    for prof in ([(24, 1.6), (45.5, 13)], [(45.5, 13), (24, 1.6)]): b.lathe(prof, N, layer="smooth", c='#c3b7a0')
     # the back of the outer wall, so that nothing is seen through it
     ring = wall.buffer(-.5, join_style=2).difference(wall.buffer(-1.6, join_style=2))
     for p in polys(ring): b.prism(p, -2, 16.6, layer="brick", c=BR)
-    b.lathe([(28, .2), (28, 1.6)], b.pick(48, 28, 14), layer="smooth", c='#8c3a2c')
-    b.cap(circ(0, 0, 28, b.pick(48, 28, 14)), .15, layer="smooth", c='#d8b77a')
+    b.lathe([(24, .2), (24, 1.6)], b.pick(48, 28, 14), layer="smooth", c='#8c3a2c')
+    b.cap(circ(0, 0, 24, b.pick(48, 28, 14)), .15, layer="smooth", c='#d8b77a')
     def tower(x, z, r, h):
         with b.at(x, 0, z):
             b.lathe([(r, -4), (r, h)], 4, a0=pi / 4, a1=pi / 4 + 2 * pi, flat=True, layer="brick", c=BR)
@@ -203,48 +208,68 @@ def monumental(b):
     for x in (wall.bounds[0] + 3, wall.bounds[2] - 3): tower(x, 0, 3.6, 20)
 
 # ------------------------------------------------------------------ the Liceu: its front on La Rambla
+def letters(b, text, y, h, z, c):
+    """a few capital letters drawn with bars"""
+    F = dict(L=[(0,1,0,0),(0,0,.7,0)], I=[(.35,0,.35,1)], C=[(.75,1,0,1),(0,1,0,0),(0,0,.75,0)], E=[(.7,1,0,1),(0,1,0,0),(0,0,.7,0),(0,.52,.55,.52)], U=[(0,1,0,0),(0,0,.75,0),(.75,0,.75,1)])
+    w = h * .72; x = -w * 1.3 * len(text) / 2
+    for ch in text:
+        for x0, y0, x1, y1 in F[ch]: b.tube([(x + x0 * w, y + y0 * h, z), (x + x1 * w, y + y1 * h, z)], h * .09, 4, layer="bronze", c=c)
+        x += w * 1.3
+
 def liceu(b):
-    q = b.q; CR = '#ddcfad'; LT = '#eadfc2'; IR = '#2f4a40'
+    q = b.q; CR = '#d8c29a'; LT = '#efe2c4'; IR = '#2b2f2c'; GL = '#8d9ca0'; WH = '#f1ede0'
     plan = foot("liceu", "liceu", 10426929, 1.0); d = LL.get("liceu"); zf, W = d["front_z"], d["front_w"]
-    b.lights = [((x, 2, zf + 5), 320) for x in (-18, -6, 6, 18)] + [((x, 15, zf + 6), 200) for x in (-7, 7)]
+    b.lights = [((x, 2, zf + 5), 320) for x in (-18, -6, 6, 18)] + [((x, 15, zf + 6), 200) for x in (-8, 8)]
     body_ = plan.difference(sg.box(-60, zf - .8, 60, zf + 30))
-    for p in polys(body_): b.prism(p, -2, 20, layer="ashlar", c=CR, topmat=("smooth", '#8f8a7e'))
-    wing = (W - 24) / 2
-    for s in (-1, 1):
-        with b.at(s * (12 + wing / 2), 0, zf):
-            arcade(b, wing, 4.0, 21, [(0, 2.6, 4.6, "window", '#3b332a', True), (7.0, 1.7, 3.6, "window", '#3b4448', True), (12.4, 1.7, 3.0, "window", '#3b4448', True), (17.0, 1.4, 2.4, "window", '#3b4448', True)], CR, base=-2)
+    for p in polys(body_): b.prism(p, -2, 19, layer="ashlar", c=CR, topmat=("smooth", '#8f8a7e'))
+    wing = (W - 28) / 2
+    for s_ in (-1, 1):
+        with b.at(s_ * (14 + wing / 2), 0, zf):
+            arcade(b, wing, 3.4, 19.5, [(0, 2.0, 4.6, "door", '#3b2f24', False), (6.6, 1.5, 3.6, "window", '#5b656a', True), (11.6, 1.5, 3.2, "window", '#5b656a', True), (16.0, 1.3, 2.2, "window", '#5b656a', True)], CR, base=-2)
             if q < 2:
-                for y in (6.0, 11.4, 16.2, 20.4): band(b, wing, y, .4, .4, LT)
-                b.rail([(-wing / 2, .75), (wing / 2, .75)], 6.4, 1.0, layer="bronze", c='#33302a')
-    with b.at(0, 0, zf + .9):
-        doors = [arch(x, 0, 5.4, 5.6, "round", b.pick(8, 5, 3)) for x in (-7.4, 0, 7.4)]
-        big = [arch(x, 7.4, 5.0, 8.0, "round", b.pick(10, 6, 4)) for x in (-7.4, 0, 7.4)]
-        small = [arch(x, 17.2, 1.3, 2.4, "round", 3) for x in np.linspace(-10, 10, 11)]
-        b.panel(rect(0, -2, 24, 23).difference(unary_union(doors + big + small)), .9, on(0), layer="ashlar", c=LT, edge=True)
-        for g in doors: b.panel(g, 0, on(-.7), layer="door", c='#3a2b20', emi=WIN * .4)
-        for g in big: b.panel(g, 0, on(-.45), layer="stained", c='#33454c', emi=STAIN)
-        for g in small: b.panel(g, 0, on(-.35), layer="window", c='#3b4448', emi=WIN)
-        for x in (-11.4, -3.7, 3.7, 11.4):
-            for dx in (-.35, .35):
-                with b.at(x + dx, 0, .45): b.lathe([(.34, 7.0), (.26, 7.6), (.25, 14.6), (.36, 15.4)], b.pick(10, 6, 4), layer="smooth", c=LT)
+                for y in (5.6, 10.9, 15.4, 19.0): band(b, wing, y, .35, .35, LT)
+                b.rail([(-wing / 2, .7), (wing / 2, .7)], 6.0, 1.0, layer="bronze", c=IR)
+    with b.at(0, 0, zf + 1.6):
+        xs = (-8.6, 0, 8.6)
+        doors = [arch(x, 0, 4.4, 5.0, "round", b.pick(8, 5, 3)) for x in (-11.2, -5.6, 0, 5.6, 11.2)]
+        big = [arch(x, 7.2, 6.4, 9.0, "round", b.pick(16, 9, 5)) for x in xs]
+        small = [arch(x, 19.6, 1.3, 2.3, "round", 4) for x in np.linspace(-11.6, 11.6, 13)]
+        b.panel(rect(0, -2, 28, 24.6).difference(unary_union(doors + big + small)), 1.0, on(0), layer="ashlar", c=CR, edge=True)
+        for g in doors: b.panel(g, 0, on(-.8), layer="door", c='#4a3424', emi=WIN * .4)
+        for g in small: b.panel(g, 0, on(-.4), layer="window", c='#5b656a', emi=WIN)
+        # the three great windows: pale glass, white joinery fanning out under the arch
+        for x, g in zip(xs, big):
+            b.panel(g, 0, on(-.55), layer="glass", c=GL, emi=WIN * .5)
+            if q < 2:
+                spring = 7.2 + 9.0 - 3.2
+                b.tube([(u_, v_, .1) for u_, v_ in np.array(g.exterior.coords)[2:-1]], .34, 6, layer="smooth", c=LT)
+                for dx in (-1.1, 1.1): b.tube([(x + dx, 7.2, -.45), (x + dx, spring, -.45)], .13, 4, layer="smooth", c=WH)
+                for y in (9.8, spring): b.box(x, y, -.45, 6.4, .24, .16, layer="smooth", c=WH)
+                for k in range(1, 8): b.tube([(x, spring, -.42), (x + 3.0 * cos(pi * k / 8), spring + 3.0 * sin(pi * k / 8), -.42)], .09, 4, layer="smooth", c=WH)
+                b.tube([(x + 1.6 * cos(a), spring + 1.6 * sin(a), -.42) for a in np.linspace(0, pi, 9)], .1, 4, layer="smooth", c=WH)
+        # paired pilasters between the windows
+        for x in (-13.4, -12.4, -4.8, -3.8, 3.8, 4.8, 12.4, 13.4):
+            with b.at(x, 0, .25): b.lathe([(.42, 7.0), (.3, 7.7), (.28, 15.6), (.46, 16.4)], b.pick(10, 6, 4), layer="smooth", c=LT)
+        # the frieze with the name, the cornices
+        b.box(0, 16.7, .25, 27, 2.2, .3, layer="smooth", c='#7f9a86')
+        if q < 2: letters(b, "LICEU", 17.2, 1.3, .55, '#f3d98a')
+        for y, o in ((6.4, .9), (16.4, .8), (18.9, 1.0), (22.4, 1.2)): band(b, 28, y, .55, o, LT)
+        if q == 0:
+            for u in bays(28, .9)[2]: b.box(u, 21.9, .5, .4, .45, .7, layer="smooth", c=LT)
+        b.rail([(-14, 1.0), (14, 1.0)], 6.95, 1.0, layer="bronze", c=IR)
+        # the dark canopy over the doors, on iron columns
+        can = np.array([[(-14, 4.9, 3.8), (14, 4.9, 3.8)], [(-14, 6.2, .2), (14, 6.2, .2)]]); b.surf(can, layer="glass", c='#4d6366'); b.surf(can[:, ::-1], layer="steel", c=IR)
+        b.box(0, 4.5, 3.8, 28, .6, .25, layer="bronze", c=IR)
+        for x in (-13.6, -8.4, -2.8, 2.8, 8.4, 13.6): b.tube([(x, 0, 3.5), (x, 4.8, 3.5)], .15, 6, layer="steel", c=IR)
+        # the curved pediment with its clock
+        crest = unary_union([rect(0, 22.6, 12, 2.0), circ(0, 24.4, 4.4, b.pick(32, 18, 10)).intersection(sg.box(-9, 24.4, 9, 40))]).buffer(0)
+        b.panel(crest, 1.0, on(0), layer="ashlar", c=LT, edge=True)
+        for x in (-9.5, 9.5): b.panel(sg.Polygon([(x - 3.4, 22.6), (x + 3.4, 22.6), (x, 24.4)]), .8, on(0), layer="ashlar", c=CR, edge=True)
+        b.panel(circ(0, 25.6, 1.9, b.pick(24, 14, 8)), 0, on(.08), layer="smooth", c='#f7f4ea', emi=WIN * .5)
         if q < 2:
-            for g in big:
-                b.tube([(u_, v_, .12) for u_, v_ in np.array(g.exterior.coords)[2:-1]], .22, 6, layer="smooth", c=CR)
-                x0, _, x1, _ = g.bounds; b.tube([((x0 + x1) / 2, 7.4, -.35), ((x0 + x1) / 2, 15.3, -.35)], .09, 4, layer="bronze", c=IR)
-        for y in (6.6, 16.2, 20.6): band(b, 24, y, .6, .7, CR)
-        b.rail([(-12, 1.0), (12, 1.0)], 7.2, 1.0, layer="bronze", c='#33302a')
-        # the green iron canopy over the doors
-        can = np.array([[(-12, 4.9, 3.6), (12, 4.9, 3.6)], [(-12, 6.1, .2), (12, 6.1, .2)]]); b.surf(can, layer="steel", c=IR); b.surf(can[:, ::-1], layer="steel", c=IR)
-        b.box(0, 4.6, 3.6, 24, .5, .2, layer="bronze", c=IR)
-        for x in (-11.6, -3.7, 3.7, 11.6): b.tube([(x, 0, 3.3), (x, 4.9, 3.3)], .14, 6, layer="steel", c=IR)
-        # the round pediment with the clock
-        crest = sg.Polygon([(-7, 21), (7, 21), (7, 22.6)] + [(5.2 * cos(a), 22.6 + 4.6 * sin(a)) for a in np.linspace(0, pi, b.pick(18, 10, 6))] + [(-7, 22.6)]).buffer(0)
-        b.panel(crest, .9, on(0), layer="ashlar", c=LT, edge=True)
-        b.panel(circ(0, 24, 1.9, b.pick(24, 14, 8)), 0, on(.06), layer="smooth", c='#f4f1e8', emi=WIN * .5)
-        if q < 2:
-            b.tube([(1.95 * cos(a), 24 + 1.95 * sin(a), .12) for a in np.linspace(0, 2 * pi, 20, endpoint=False)], .2, 5, closed=True, layer="bronze", c=IR)
-            b.tube([(0, 24, .14), (0, 25.4, .14)], .09, 4, layer="bronze", c='#22201c'); b.tube([(0, 24, .14), (.9, 23.6, .14)], .11, 4, layer="bronze", c='#22201c')
-            with b.at(0, 27.2, -.3): b.lathe([(1.4, 0), (.9, .5), (.4, 1.3), (.06, 2.2)], 8, layer="bronze", c='#5d8a74')
+            b.tube([(2.0 * cos(a), 25.6 + 2.0 * sin(a), .14) for a in np.linspace(0, 2 * pi, 24, endpoint=False)], .25, 5, closed=True, layer="bronze", c='#8a6a34')
+            b.tube([(0, 25.6, .16), (0, 27.0, .16)], .1, 4, layer="bronze", c='#22201c'); b.tube([(0, 25.6, .16), (1.0, 25.2, .16)], .12, 4, layer="bronze", c='#22201c')
+            with b.at(0, 28.8, -.3): b.ball(0, .5, 0, (.8, .8, .8), 8, 6, layer="bronze", c='#8a6a34')
 
 # ------------------------------------------------------------------ MACBA: the white building on the Plaça dels Àngels
 def macba(b):
